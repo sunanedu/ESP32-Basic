@@ -2,29 +2,47 @@
 
 [← แล็บก่อนหน้า](../07-ultrasonic/README.md) · [สารบัญ](../../README.md) · [แล็บถัดไป →](../09-mqtt/README.md)
 
-**เป้าหมาย** ให้ ESP32 เข้าเครือข่าย Wi‑Fi เป็นอุปกรณ์ลูกข่าย แล้วดูชื่อเครือข่ายและ IP ผ่าน Serial Monitor
+**เป้าหมาย** ให้ ESP32 เข้าเครือข่าย Wi‑Fi แล้วดูชื่อเครือข่ายและ IP จาก Arduino IDE
 
-## 1. ตั้งค่าเครือข่าย
+![คอมพิวเตอร์อ่าน Serial จาก ESP32 ผ่าน USB และ ESP32 ต่อเราเตอร์หรือฮอตสปอตผ่าน Wi-Fi 2.4 GHz](images/wifi-usb-serial.png)
 
-1. ใช้ Wi‑Fi 2.4 GHz ที่ผู้สอนจัดให้ หรือฮอตสปอตมือถือที่เปิดโหมด 2.4 GHz เลือกเครือข่ายที่เข้าได้ด้วยรหัส Wi‑Fi โดยไม่ต้องล็อกอินผ่านหน้าเว็บ
-2. ในโฟลเดอร์ [WifiStatus](code/WifiStatus) คัดลอก [secrets.example.h](code/WifiStatus/secrets.example.h) เป็น `secrets.h` ไว้ข้างไฟล์ `.ino` สำหรับขั้นนี้ยังใช้แค่ USB
-3. เปิด `secrets.h` ใน IDE หรือโปรแกรมแก้ข้อความ ใส่ชื่อเครือข่ายใน `WIFI_SSID` และรหัส Wi‑Fi ใน `WIFI_PASSWORD` ภายในเครื่องหมายคำพูด
+## ขั้นที่ 1 · เตรียมชื่อ Wi‑Fi และเสียบบอร์ด
 
-เก็บ `secrets.h` ไว้บนเครื่อง ไฟล์อยู่ใน `.gitignore` ตอนส่งงานให้ใช้ภาพผล Serial หรือส่งตัวอย่างที่เว้นค่ารหัสผ่าน
+1. ถอดไฟจากแล็บก่อนหน้า ถอดเซนเซอร์ออก แล้วเสียบบอร์ดกับคอมด้วยสาย USB data
+2. จดชื่อและรหัสผ่านของ Wi‑Fi **2.4 GHz** ที่ผู้สอนให้ หรือเปิดฮอตสปอตของมือถือในย่าน 2.4 GHz เลือกเครือข่ายที่ใช้รหัส Wi‑Fi โดยไม่ต้องเปิดเว็บเพื่อเข้าระบบ
 
-## 2. อ่านสถานะ
+## ขั้นที่ 2 · สร้างไฟล์ secrets.h และกรอกข้อมูล
 
-เปิด [WifiStatus.ino](code/WifiStatus/WifiStatus.ino) แล้ว Upload เปิด Serial Monitor ที่ 115200
+1. ใน **File Explorer** เปิดโฟลเดอร์ [WifiStatus](code/WifiStatus) ที่มี `WifiStatus.ino` และ `secrets.example.h` ถ้า Windows ซ่อนนามสกุลไฟล์ ให้เปิด **View → File name extensions** ใน Windows 10
+2. คลิก `secrets.example.h` กด **Ctrl+C → Ctrl+V** จากนั้นเลือกไฟล์สำเนา กด **F2** แล้วตั้งชื่อ **`secrets.h`**
+3. คลิกขวาที่ `secrets.h` เลือก **Open with → Notepad** เติมชื่อ Wi‑Fi ในเครื่องหมายคำพูดหลัง `WIFI_SSID` และเติมรหัสหลัง `WIFI_PASSWORD` แล้วกด **Ctrl+S** ตัวอย่างนี้ใช้ข้อมูลสมมติ
 
-| คำสั่ง | อ่านอย่างไร |
+   ```cpp
+   const char WIFI_SSID[] = "ClassWiFi";
+   const char WIFI_PASSWORD[] = "example-password";
+   ```
+
+เก็บ `secrets.h` ไว้ข้าง `.ino` บนเครื่อง ไฟล์นี้อยู่ใน `.gitignore` ใช้ภาพ Serial Monitor ตอนส่งงาน
+
+## ขั้นที่ 3 · อัปโหลดและดู IP
+
+1. เปิด Arduino IDE กด **File → Open…** แล้วเลือก [WifiStatus.ino](code/WifiStatus/WifiStatus.ino)
+2. เลือกรุ่นบอร์ดใน **Tools → Board** และ COM ใน **Tools → Port** แล้วคลิก **Upload (→)**
+3. เมื่อขึ้น **Done uploading** ให้เปิด **Tools → Serial Monitor** และเลือก **115200 baud** รอให้ขึ้น `Wi-Fi connected` ตามด้วย `SSID:` และ `IP:` ตัวเลข IP และชื่อเครือข่ายของกลุ่มจะแตกต่างจากภาพด้านบน
+
+| โค้ดที่เห็น | หน้าที่ |
 | --- | --- |
-| `#include <WiFi.h>` | ใช้คำสั่ง Wi‑Fi จากแพ็กเกจบอร์ด ESP32 |
-| `WiFi.mode(WIFI_STA)` และ `WiFi.begin(...)` | ตั้งให้บอร์ดเป็นลูกข่าย แล้วเริ่มเชื่อมต่อ |
-| `WiFi.status() == WL_CONNECTED` | ตรวจว่าบอร์ดเชื่อมต่อสำเร็จหรือยัง |
-| `WiFi.SSID()` และ `WiFi.localIP()` | อ่านชื่อเครือข่ายและ IP ของบอร์ด |
+| `#include <WiFi.h>` | นำคำสั่ง Wi‑Fi จากแพ็กเกจบอร์ด ESP32 มาใช้ |
+| `WiFi.mode(WIFI_STA)` แล้ว `WiFi.begin(...)` | ตั้งให้บอร์ดเป็นลูกข่ายแล้วเริ่มเชื่อมต่อ |
+| `WiFi.status() == WL_CONNECTED` | ตรวจว่าเชื่อมต่อแล้ว |
+| `WiFi.SSID()` และ `WiFi.localIP()` | อ่านชื่อเครือข่ายและ IP |
 
-ถ้าต่อสำเร็จจะเห็น `Wi-Fi connected`, ชื่อเครือข่าย และ `IP:` ตามด้วยเลข เช่น `192.168.1.25` ถ้าขึ้น `Waiting for Wi-Fi` ต่อเนื่อง ให้ตรวจชื่อและรหัส รวมถึงย่าน 2.4 GHz แล้ว Reset
+## ขั้นที่ 4 · ลองตัดการเชื่อมต่อแล้วต่อกลับ
 
-**ลงมือ** เมื่อเชื่อมต่อแล้ว ลองปิดและเปิดฮอตสปอตทดลองอีกครั้ง สังเกตว่า Serial เปลี่ยนจากรอเชื่อมต่อกลับเป็นแสดง IP ได้หรือไม่
+1. ปิดฮอตสปอตทดลอง รอให้ Serial Monitor แสดง `Waiting for Wi-Fi`
+2. เปิดฮอตสปอตเดิมอีกครั้ง รอให้แสดง `Wi-Fi connected` และ IP
+3. ถ้าขึ้น `Waiting for Wi-Fi` ตลอด ให้เทียบชื่อและรหัสใน `secrets.h` กับเครือข่ายจริง ตรวจว่าเป็น 2.4 GHz แล้วกด **Upload** ใหม่ถ้าแก้ไฟล์
+
+**ส่งงาน** แนบภาพ Serial Monitor ที่เห็นสถานะเชื่อมต่อสำเร็จ
 
 [คู่มือ Arduino-ESP32 Wi‑Fi](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html)
