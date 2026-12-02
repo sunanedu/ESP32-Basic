@@ -1,6 +1,6 @@
 # แล็บ 09 · ส่งและรับ MQTT ด้วย MQTTX
 
-[← แล็บก่อนหน้า](../08-wifi/README.md) · [สารบัญ](../../README.md) · [แล็บถัดไป →](../10-app/README.md)
+[← แล็บก่อนหน้า](../08-wifi/README.md) · [สารบัญ](../../README.md) · [สร้างแอป Android ต่อ →](../10-app/README.md)
 
 **เป้าหมาย** คลิกส่ง `ON` และ `OFF` ใน MQTTX ให้ไฟที่ ESP32 เปลี่ยน แล้วดูสถานะที่บอร์ดส่งกลับ
 
@@ -86,5 +86,7 @@
 ในโค้ด `mqtt.subscribe()` เปิดรับคำสั่ง `mqtt.loop()` เรียก `handleMessage()` เมื่อมีข้อความ และ `mqtt.publish()` ส่งสถานะที่ได้กลับ
 
 **ส่งงาน** แนบภาพ MQTTX ที่เห็นคำสั่งกับสถานะตอบกลับ แล้วจดว่าข้อความแต่ละทางใช้ topic ใด
+
+[แบบฝึกเสริม · สั่ง LED จากเว็บ](../10-app/BROWSER-EXERCISE.md)
 
 [ที่มาภาพหน้าจอ](../IMAGE-SOURCES.md) · [บริการ MQTT สาธารณะของ EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) · [คู่มือ MQTTX Desktop](https://mqttx.app/docs/get-started)

@@ -1,0 +1,52 @@
+# The Espressif lite protobuf schemas refer to generated field names at runtime.
+-keep class espressif.** extends com.google.protobuf.GeneratedMessageLite { *; }
+-keepclassmembernames class com.hivemq.** { *; }
+-keepclassmembernames class io.netty.** { *; }
+-keepclassmembers class org.jctools.** { *; }
+-keepclassmembers class ** { @org.greenrobot.eventbus.Subscribe <methods>; }
+
+# Netty optional desktop/native TLS engines, ALPN providers and log backends.
+# Android uses its verified platform TLS provider; these are absent by design.
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.AsyncSSLPrivateKeyMethod
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.AsyncTask
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.Buffer
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.CertificateCallback
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.CertificateCompressionAlgo
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.CertificateVerifier
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.Library
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.SSL
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.SSLContext
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.SSLPrivateKeyMethod
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.SSLSessionCache
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.SessionTicketKey
+-dontwarn com.hivemq.client.internal.shaded.io.netty.internal.tcnative.SniHostNameMatcher
+-dontwarn org.apache.log4j.Level
+-dontwarn org.apache.log4j.Logger
+-dontwarn org.apache.log4j.Priority
+-dontwarn org.apache.logging.log4j.Level
+-dontwarn org.apache.logging.log4j.LogManager
+-dontwarn org.apache.logging.log4j.Logger
+-dontwarn org.apache.logging.log4j.message.MessageFactory
+-dontwarn org.apache.logging.log4j.spi.ExtendedLogger
+-dontwarn org.apache.logging.log4j.spi.ExtendedLoggerWrapper
+-dontwarn org.bouncycastle.asn1.pkcs.PrivateKeyInfo
+-dontwarn org.bouncycastle.openssl.PEMDecryptorProvider
+-dontwarn org.bouncycastle.openssl.PEMEncryptedKeyPair
+-dontwarn org.bouncycastle.openssl.PEMKeyPair
+-dontwarn org.bouncycastle.openssl.PEMParser
+-dontwarn org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter
+-dontwarn org.bouncycastle.openssl.jcajce.JceOpenSSLPKCS8DecryptorProviderBuilder
+-dontwarn org.bouncycastle.openssl.jcajce.JcePEMDecryptorProviderBuilder
+-dontwarn org.bouncycastle.operator.InputDecryptorProvider
+-dontwarn org.bouncycastle.pkcs.PKCS8EncryptedPrivateKeyInfo
+-dontwarn org.conscrypt.BufferAllocator
+-dontwarn org.conscrypt.Conscrypt
+-dontwarn org.conscrypt.HandshakeListener
+-dontwarn org.eclipse.jetty.alpn.ALPN$ClientProvider
+-dontwarn org.eclipse.jetty.alpn.ALPN$Provider
+-dontwarn org.eclipse.jetty.alpn.ALPN$ServerProvider
+-dontwarn org.eclipse.jetty.alpn.ALPN
+-dontwarn org.eclipse.jetty.npn.NextProtoNego$ClientProvider
+-dontwarn org.eclipse.jetty.npn.NextProtoNego$Provider
+-dontwarn org.eclipse.jetty.npn.NextProtoNego$ServerProvider
+-dontwarn org.eclipse.jetty.npn.NextProtoNego

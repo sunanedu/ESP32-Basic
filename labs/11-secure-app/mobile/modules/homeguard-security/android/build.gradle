@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+  id 'com.google.protobuf' version '0.9.4'
+}
+group = 'expo.modules.homeguard'
+version = '2.0.0'
+android {
+  namespace 'expo.modules.homeguard'
+  defaultConfig { minSdkVersion 26; consumerProguardFiles 'consumer-rules.pro' }
+  sourceSets { main.java.srcDirs += ['vendor/java']; main.proto.srcDirs += ['vendor/proto'] }
+  sourceSets.main.java.exclude '**/GraphicOverlay.java'
+  testOptions { unitTests.returnDefaultValues = true }
+}
+protobuf {
+  protoc { artifact = 'com.google.protobuf:protoc:3.25.5' }
+  generateProtoTasks { all().each { task -> task.builtins { java { option 'lite' } } } }
+}
+dependencies {
+  implementation 'com.hivemq:hivemq-mqtt-client-shaded:1.4.2'
+  implementation 'org.slf4j:slf4j-api:2.0.17'
+  implementation 'org.slf4j:slf4j-nop:2.0.17'
+  implementation 'com.google.code.gson:gson:2.11.0'
+  implementation 'com.google.protobuf:protobuf-javalite:3.25.5'
+  implementation 'org.greenrobot:eventbus:3.3.1'
+  implementation 'androidx.biometric:biometric:1.1.0'
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation 'org.mockito:mockito-core:5.24.0'
+}

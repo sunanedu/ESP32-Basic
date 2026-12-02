@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "ESP32 Smart Home",
+    "slug": "esp32-lab-smart-home",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/app-icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "versionCode": 2,
+      "package": "com.esp32lab.smarthome",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-font",
+      "./plugins/with-short-cmake-path.cjs"
+    ]
+  }
+}
