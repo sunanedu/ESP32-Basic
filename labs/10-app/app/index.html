@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ควบคุม LED · ESP32 Basic</title>
+  <style>
+    :root {
+      color: #102720;
+      background: #f3f7f4;
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    main { max-width: 34rem; margin: 8vh auto; padding: 0 1rem; }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(1.75rem, 6vw, 2.5rem); }
+    .panel {
+      padding: 1.25rem;
+      margin: 0 0 1rem;
+      background: white;
+      border: 1px solid #c6d7cf;
+      border-radius: .75rem;
+    }
+    label { display: block; font-weight: 650; margin-bottom: .4rem; }
+    input, button { font: inherit; padding: .55rem .75rem; border-radius: .4rem; }
+    input { border: 1px solid #537364; width: 100%; box-sizing: border-box; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #4286be; outline-offset: 2px; }
+    button {
+      border: 1px solid #184c3a;
+      background: #184c3a;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled { color: #41554b; background: #e8efeb; border-color: #d5e0db; cursor: default; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    dl { margin: 0; }
+    dt { font-size: .9rem; color: #3d5a4c; }
+    dd { margin: .15rem 0 1rem; font-weight: 650; }
+    dd:last-child { margin-bottom: 0; }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"
+    integrity="sha384-lZUG9jmSBWAyKNozVczkWRUdfxVgKyhOKY1Do0G71s6q+DxHIsq+JAHZNGb9nFoO"
+    crossorigin="anonymous"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>ควบคุม LED</h1>
+
+    <form class="panel" id="connection-form">
+      <label for="group-id">รหัสกลุ่มจากแล็บ 09</label>
+      <input id="group-id" placeholder="room2-a8f3" autocomplete="off"
+        autocapitalize="none" spellcheck="false" required
+        maxlength="32" pattern="[a-z0-9\-]{1,32}">
+      <div class="actions">
+        <button id="connect" type="submit">เชื่อมต่อ</button>
+        <button id="disconnect" type="button" disabled>ตัดการเชื่อมต่อ</button>
+      </div>
+    </form>
+
+    <section class="panel" aria-label="สถานะและคำสั่ง LED">
+      <dl>
+        <dt>การเชื่อมต่อ MQTT</dt>
+        <dd id="broker-status" role="status">ยังไม่เชื่อมต่อ</dd>
+        <dt>สถานะ LED จากบอร์ด</dt>
+        <dd id="led-state" role="status">ยังไม่มีข้อมูล</dd>
+      </dl>
+      <div class="actions">
+        <button type="button" data-command="ON" disabled>เปิด LED</button>
+        <button type="button" data-command="OFF" disabled>ปิด LED</button>
+        <button type="button" data-command="STATUS" disabled>ขอสถานะ</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
